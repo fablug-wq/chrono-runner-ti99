@@ -18,8 +18,9 @@ txt_gameover:
 	DATA BYTE 17, 11, 23, 15, 0, 25, 32, 15, 28	' GAME OVER
 txt_end:
 	DATA BYTE 30, 18, 15, 0, 15, 24, 14			' THE END
-txt_boss:
-	DATA BYTE 16, 19, 24, 11, 22, 0, 12, 25, 29, 29	' FINAL BOSS
+txt_reached:
+	DATA BYTE 28, 25, 25, 23, 0, 28, 15, 11, 13, 18, 15, 14, 41, 0	' ROOM REACHED:
+	DATA BYTE 12, 25, 29, 29					' BOSS
 txt_press:
 	DATA BYTE 26, 28, 15, 29, 29, 0, 16, 19, 28, 15	' PRESS FIRE
 
@@ -127,17 +128,17 @@ msg_start:	PROCEDURE
 	#ta = 12 * 32 + 16 - msg_len / 2
 	IF msg_txt = 0 THEN SCREEN txt_gameover, 0, #ta, msg_len, 1 ELSE SCREEN txt_end, 0, #ta, msg_len, 1
 	IF msg_txt = 0 THEN
-		' Per il contest: in basso il punto raggiunto. Dopo l'ultimo livello
-		' (seq_idx oltre il boss) e' FINAL BOSS, altrimenti ROOM nn, con il
-		' numero dell'ultimo livello della sequenza principale (in un livello
-		' segreto vale quello da cui si e' entrati nel vortice)
+		' Per il contest: in basso il punto raggiunto, ROOM REACHED: nn con
+		' il numero dell'ultimo livello della sequenza principale (in un
+		' livello segreto vale quello da cui si e' entrati nel vortice), oppure
+		' ROOM REACHED: BOSS dopo l'ultimo livello (seq_idx oltre il boss)
 		IF seq_idx > SEQ_BOSS_IDX THEN
-			SCREEN txt_boss, 0, 19 * 32 + 11, 10, 1
+			SCREEN txt_reached, 0, 19 * 32 + 7, 18, 1
 		ELSE
-			SCREEN txt_room, 0, 19 * 32 + 13, 4, 1
+			SCREEN txt_reached, 0, 19 * 32 + 8, 14, 1
 			a = next_lvl + 1
 			numbuf(0) = a / 10 + 1: numbuf(1) = a % 10 + 1
-			SCREEN numbuf, 0, 19 * 32 + 18, 2, 1
+			SCREEN numbuf, 0, 19 * 32 + 22, 2, 1
 		END IF
 	END IF
 	SCREEN ENABLE
