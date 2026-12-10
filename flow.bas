@@ -129,7 +129,7 @@ msg_start:	PROCEDURE
 	GOSUB clear_screen
 	#ta = 12 * 32 + 16 - msg_len / 2
 	IF msg_txt = 0 THEN SCREEN txt_gameover, 0, #ta, msg_len, 1 ELSE SCREEN txt_end, 0, #ta, msg_len, 1
-	IF msg_txt = 0 THEN
+	IF msg_txt = 0 AND CONTEST_INFO THEN
 		' Per il contest: in basso il punto raggiunto, ROOM REACHED: nn con
 		' il numero dell'ultimo livello della sequenza principale (in un
 		' livello segreto vale quello da cui si e' entrati nel vortice), oppure
@@ -160,10 +160,11 @@ msg_start:	PROCEDURE
 ' GAME OVER resta (con la musica in loop) finche' non si preme fuoco o
 ' spazio; il tasto vale solo dopo un secondo e dopo averlo rilasciato, cosi'
 ' il fuoco tenuto premuto per il rewind non salta via la schermata.
-' THE END dura #msg_dur passi, come prima.
+' THE END dura #msg_dur passi, come prima. Tutto questo solo con
+' CONTEST_INFO = 1 (game.bas): con 0 anche GAME OVER dura #msg_dur passi.
 msg_step:	PROCEDURE
 	game_event = EV_NONE
-	IF msg_txt = 0 THEN
+	IF msg_txt = 0 AND CONTEST_INFO THEN
 		IF #msg_count < 50 THEN #msg_count = #msg_count + 1
 		IF #msg_count = 50 AND msg_armed = 0 THEN
 			GOSUB read_keys
