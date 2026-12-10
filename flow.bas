@@ -21,6 +21,8 @@ txt_end:
 txt_reached:
 	DATA BYTE 28, 25, 25, 23, 0, 28, 15, 11, 13, 18, 15, 14, 41, 0	' ROOM REACHED:
 	DATA BYTE 12, 25, 29, 29					' BOSS
+txt_left:
+	DATA BYTE 30, 19, 23, 15, 0, 22, 15, 16, 30, 41, 0	' TIME LEFT:
 txt_press:
 	DATA BYTE 26, 28, 15, 29, 29, 0, 16, 19, 28, 15	' PRESS FIRE
 
@@ -132,13 +134,22 @@ msg_start:	PROCEDURE
 		' il numero dell'ultimo livello della sequenza principale (in un
 		' livello segreto vale quello da cui si e' entrati nel vortice), oppure
 		' ROOM REACHED: BOSS dopo l'ultimo livello (seq_idx oltre il boss)
+		' Al boss si aggiunge TIME LEFT: mm'ss", il tempo con cui ci si e'
+		' arrivati (salvato da boss_init), che fa da spareggio
 		IF seq_idx > SEQ_BOSS_IDX THEN
-			SCREEN txt_reached, 0, 19 * 32 + 7, 18, 1
+			SCREEN txt_reached, 0, 18 * 32 + 7, 18, 1
+			SCREEN txt_left, 0, 20 * 32 + 7, 11, 1
+			numbuf(0) = t_min_bk / 10 + 1: numbuf(1) = t_min_bk % 10 + 1
+			SCREEN numbuf, 0, 20 * 32 + 18, 2, 1
+			VPOKE $1800 + 20 * 32 + 20, 38
+			numbuf(0) = t_sec_bk / 10 + 1: numbuf(1) = t_sec_bk % 10 + 1
+			SCREEN numbuf, 0, 20 * 32 + 21, 2, 1
+			VPOKE $1800 + 20 * 32 + 23, 40
 		ELSE
-			SCREEN txt_reached, 0, 19 * 32 + 8, 14, 1
+			SCREEN txt_reached, 0, 18 * 32 + 8, 14, 1
 			a = next_lvl + 1
 			numbuf(0) = a / 10 + 1: numbuf(1) = a % 10 + 1
-			SCREEN numbuf, 0, 19 * 32 + 22, 2, 1
+			SCREEN numbuf, 0, 18 * 32 + 22, 2, 1
 		END IF
 	END IF
 	SCREEN ENABLE
