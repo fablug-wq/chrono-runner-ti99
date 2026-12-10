@@ -174,7 +174,7 @@ main_loop:
 		GOSUB death_step
 		IF game_event = EV_RESPAWN THEN state = ST_PLAY
 		IF game_event = EV_GAMEOVER THEN
-			msg_txt = 0: msg_len = 9: #msg_dur = 425
+			msg_txt = 0: msg_len = 9: #msg_dur = 425	' con CONTEST_INFO resta finche' non si preme fuoco
 			GOSUB msg_start
 			state = ST_MSG
 		END IF

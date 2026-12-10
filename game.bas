@@ -95,7 +95,12 @@ CONST DEBUG_KEY_ALWAYS = 0
 ' Cheat: FCTN+L salta il livello (al posto di F1 dell'originale),
 ' FCTN+B salta direttamente al boss finale (vedi chrono.bas).
 ' Bisogna rilasciarlo tra un salto e l'altro. Mettere a 0 per disattivarlo.
-CONST CHEAT_ENABLED = 1
+CONST CHEAT_ENABLED = 0
+
+' Contest: con 1 il GAME OVER mostra ROOM REACHED (e TIME LEFT al boss) e
+' resta finche' non si preme fuoco o spazio. Con 0 torna come prima: solo
+' GAME OVER per circa 8,5 secondi, poi il menu.
+CONST CONTEST_INFO = 1
 
 SIGNED vel_y, m_dx, m_dy, d_x, d_y
 
